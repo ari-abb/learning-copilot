@@ -86,7 +86,7 @@ When a selection is made, the content script reads only the exact selection so i
 
 ## Verification Baseline
 
-Version 0.8.1 passed Chrome Web Store review and is the stable baseline. The repository moved to version 0.8.2 for subsequent changes. The source and production-package baseline includes:
+Version 0.8.1 passed Chrome Web Store review and is the stable baseline. The repository moved to version 0.8.2 for subsequent changes. The v0.8.1 source and production-package audit included:
 
 - `npm run compile` passed.
 - `npm test` passed eight runtime-boundary and responsive-sizing tests.
@@ -96,6 +96,7 @@ Version 0.8.1 passed Chrome Web Store review and is the stable baseline. The rep
 - `npm run zip` produced `.output/learning-copilot-0.8.1-chrome.zip`.
 - `npm run verify:store` enforces the reviewed production-manifest and package constraints.
 - The options page was rendered at the default desktop viewport and at 390×844; its guide and provider setup remained usable without horizontal overflow.
+- The release completed its required package audit, manual Chrome smoke test, live-provider checks, and Chrome Web Store review.
 - Version 0.8.2 requires a fresh package audit, manual Chrome smoke test, and live-provider checks before upload.
 
 ## Known Security and Release Constraints

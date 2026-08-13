@@ -31,7 +31,7 @@
 Learning Copilot is a browser extension for students, researchers, and curious readers. Select a passage on almost any webpage, choose how you want it explained, and stream the answer into a movable panel without breaking your reading flow.
 
 > [!IMPORTANT]
-> Version 0.8.1 is the accepted Chrome Web Store baseline; this repository currently tracks version 0.8.2 development. You need your own cloud-provider API key or a local model. AI output can be wrong, so verify important explanations against a reliable source.
+> Learning Copilot v0.8.1 is the stable Chrome Web Store release on `main`; this branch tracks v0.8.2 development. You need your own cloud-provider API key or a local model. AI output can be wrong, so verify important explanations against a reliable source.
 
 ## Features
 
@@ -167,6 +167,6 @@ The production-package gate validates the Manifest V3 targets, permissions, prov
 
 ## Project status and license
 
-Learning Copilot v0.8.1 is the accepted Chrome Web Store baseline. The repository currently tracks v0.8.2 development; a fresh manual Chrome smoke test and live-provider checks remain required before its release.
+Learning Copilot v0.8.1 is the stable Chrome Web Store release on `main`. This `dev` branch tracks v0.8.2; a fresh package audit, manual Chrome smoke test, and live-provider checks remain required before promotion.
 
 No open-source license has been declared yet. Until a `LICENSE` file is added, the repository is source-available but does not grant general rights to copy, modify, or redistribute the code.

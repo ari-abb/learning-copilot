@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide takes a source checkout to the first successful explanation. Version 0.8.1 is the accepted Chrome Web Store baseline; the repository currently tracks the next development version.
+This guide takes a source checkout to the first successful explanation. Version 0.8.1 is the stable Chrome Web Store release on `main`; this `dev` branch tracks version 0.8.2 development.
 
 ## 1. Build and load the extension
 

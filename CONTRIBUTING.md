@@ -6,7 +6,7 @@ Thanks for helping make Learning Copilot clearer, safer, and easier to use.
 
 Requirements: Node.js 24+, npm, and a Chromium-based browser.
 
-Use `dev` as the integration branch for the next release. The `main` branch is the accepted Chrome Web Store baseline and should change only when a tested release is promoted from `dev`.
+Use `dev` as the integration branch for the next release. The `main` branch is the accepted Chrome Web Store baseline and should change only for release promotion or accurate stable-release documentation.
 
 ```bash
 git switch dev
