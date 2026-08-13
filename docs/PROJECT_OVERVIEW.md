@@ -1,6 +1,6 @@
 # Project Overview
 
-Last reviewed: 2026-08-09
+Last reviewed: 2026-08-13
 
 ## Purpose
 
@@ -48,6 +48,8 @@ Options page
 
 ## Build and Release
 
+- `main` is the accepted Chrome Web Store baseline; `dev` is the integration branch for the next release. Version 0.8.1 remains on `main` while version 0.8.2 is developed and validated on `dev`.
+- A release is promoted from `dev` to `main` only after its version, documentation, automated checks, manual Chrome smoke test, live-provider checks, Store disclosures, and ZIP artifact have been reviewed together.
 - WXT generates the Manifest V3 extension from `wxt.config.ts` and the files under `entrypoints/`.
 - `npm run compile` performs a TypeScript no-emit check.
 - `npm run build` writes an unpacked Chrome build to `.output/chrome-mv3/`.
@@ -71,6 +73,7 @@ When a selection is made, the content script reads only the exact selection so i
 - The repository began as a single v0.8.0 commit. It now has runtime-boundary tests and a least-privilege GitHub Actions workflow, but provider parsers still need fixture-based coverage.
 - Provider output is streamed over a long-lived extension runtime port. Closing the UI, stopping generation, changing the selection, or replacing a request aborts the active fetch and stale streams are ignored.
 - The Settings page can verify the entered cloud key against the effective default or custom model and displays a success state or the provider's error reason. Local mode performs a minimal one-token model request and labels the action **Test Connection**.
+- Every cloud-provider key field links to that provider's official key-management page. These URLs are centralized in the options UI, open in a separate browser context, and were verified on 2026-08-13. This deliberately reduces onboarding ambiguity for users unfamiliar with API keys without intermediating account creation or billing.
 - Gemini, OpenAI, Anthropic, and local-provider streaming parsers are implemented. The reviewed efficiency-first cloud defaults are `gemini-3.5-flash-lite`, `gpt-5.6-luna` with reasoning disabled, and `claude-haiku-4-5`.
 - Provider host permissions are allowlisted. The local-provider URL is validated at request time and permits only HTTP(S) on `localhost` or `127.0.0.1` without embedded credentials.
 - The toolbar action opens the options page without requesting an additional permission.
@@ -83,22 +86,19 @@ When a selection is made, the content script reads only the exact selection so i
 
 ## Verification Baseline
 
-The source and production-package audit was completed on 2026-08-09:
+Version 0.8.1 passed Chrome Web Store review and is the stable baseline. The repository moved to version 0.8.2 for subsequent changes. The source and production-package baseline includes:
 
 - `npm run compile` passed.
-- `npm test` passed four runtime-boundary tests.
+- `npm test` passed eight runtime-boundary and responsive-sizing tests.
 - `npm audit` reported zero known dependency vulnerabilities after upgrading WXT and the build toolchain.
 - `npm run build` produced `.output/chrome-mv3/`.
 - The generated manifest contains only `storage` in `permissions`; neither `scripting` nor `activeTab` is present.
 - `npm run zip` produced `.output/learning-copilot-0.8.1-chrome.zip`.
 - `npm run verify:store` enforces the reviewed production-manifest and package constraints.
 - The options page was rendered at the default desktop viewport and at 390×844; its guide and provider setup remained usable without horizontal overflow.
-- A manual Chrome smoke test remains required before uploading v0.8.1.
+- Version 0.8.2 requires a fresh package audit, manual Chrome smoke test, and live-provider checks before upload.
 
-## Known Security and Release Risks
+## Known Security and Release Constraints
 
-- The published `origin/main` ref still points to the original v0.8.0 commit, while the local branch contains the privacy, permission, provider, and package-hardening work. The remote remains outdated until an authorized push is performed.
-- The initial commit records a corporate email address in its author and committer metadata. Rewriting it would change published history and requires an explicitly approved identity and force-push procedure.
-- Historical v0.8.0 source logged selected text and provider chunks in debug output. The current source no longer logs content, but old commits remain reproducible and should not be represented as the secure release.
 - API keys in `chrome.storage.local` are protected by the browser profile boundary, not an encrypted credential vault.
 - Selected text can contain prompt-injection instructions. The extension isolates code execution and does not enable raw HTML, but it cannot guarantee the factual integrity of provider output.

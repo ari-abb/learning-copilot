@@ -20,6 +20,26 @@ const providerLabels: Record<LLMProvider, string> = {
   local: 'Local model',
 };
 
+type CloudProvider = Exclude<LLMProvider, 'local'>;
+
+const providerApiKeyPages: Record<CloudProvider, { href: string; label: string }> = {
+  gemini: { href: 'https://aistudio.google.com/app/apikey', label: 'Google AI Studio' },
+  openai: { href: 'https://platform.openai.com/api-keys', label: 'OpenAI Platform' },
+  anthropic: { href: 'https://platform.claude.com/settings/keys', label: 'Claude Platform' },
+};
+
+const ApiKeyHelp = ({ provider, id }: { provider: CloudProvider; id: string }) => {
+  const keyPage = providerApiKeyPages[provider];
+  return (
+    <p id={id} className="text-xs text-gray-500">
+      New to API keys? Create or manage one in{' '}
+      <a href={keyPage.href} target="_blank" rel="noreferrer" className="text-purple-400 hover:underline">
+        {keyPage.label}
+      </a>. Provider charges or quotas may apply.
+    </p>
+  );
+};
+
 const interfaceScaleOptions: Array<{ id: InterfaceScale; label: string; description: string }> = [
   { id: 'compact', label: 'Compact', description: 'Smallest pill, panel, and text' },
   { id: 'balanced', label: 'Balanced', description: 'Responsive everyday size' },
@@ -309,42 +329,45 @@ function App() {
                         <input
                           id="gemini-api-key"
                           type="password"
+                          aria-describedby="gemini-api-key-help"
                           value={config.geminiApiKey}
                           onChange={(e) => updateField('geminiApiKey', e.target.value)}
                           placeholder="AIzaSy..."
                           className="w-full bg-input-bg border border-glass-border rounded-xl px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-transparent transition-all"
                         />
-                        <p className="text-xs text-gray-500">Create a key in <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" className="text-purple-400 hover:underline">Google AI Studio</a>. Provider charges or quotas may apply.</p>
+                        <ApiKeyHelp provider="gemini" id="gemini-api-key-help" />
                       </div>
                     )}
 
-                    {/* Other providers ... similar logic ... */}
                     {config.provider === 'openai' && (
                       <div className="space-y-2">
                         <label htmlFor="openai-api-key" className="text-sm font-medium text-gray-300">OpenAI API key</label>
                         <input
                           id="openai-api-key"
                           type="password"
+                          aria-describedby="openai-api-key-help"
                           value={config.openaiApiKey}
                           onChange={(e) => updateField('openaiApiKey', e.target.value)}
                           placeholder="sk-..."
                           className="w-full bg-input-bg border border-glass-border rounded-xl px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all"
                         />
+                        <ApiKeyHelp provider="openai" id="openai-api-key-help" />
                       </div>
                     )}
 
-                    {/* Anthropic Config */}
                     {config.provider === 'anthropic' && (
                       <div className="space-y-2">
                         <label htmlFor="anthropic-api-key" className="text-sm font-medium text-gray-300">Anthropic API key</label>
                         <input
                           id="anthropic-api-key"
                           type="password"
+                          aria-describedby="anthropic-api-key-help"
                           value={config.anthropicApiKey}
                           onChange={(e) => updateField('anthropicApiKey', e.target.value)}
                           placeholder="sk-ant-..."
                           className="w-full bg-input-bg border border-glass-border rounded-xl px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all font-mono"
                         />
+                        <ApiKeyHelp provider="anthropic" id="anthropic-api-key-help" />
                       </div>
                     )}
 

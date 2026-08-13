@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide takes a source checkout to the first successful explanation. Learning Copilot is currently a beta extension and is not yet available in the Chrome Web Store.
+This guide takes a source checkout to the first successful explanation. Version 0.8.1 is the accepted Chrome Web Store baseline; the repository currently tracks the next development version.
 
 ## 1. Build and load the extension
 
@@ -33,7 +33,9 @@ Choose Gemini, OpenAI, or Claude and paste a key issued by that provider. Learni
 
 - [Google AI Studio keys](https://aistudio.google.com/app/apikey)
 - [OpenAI API keys](https://platform.openai.com/api-keys)
-- [Claude Console](https://platform.claude.com/)
+- [Claude Platform API keys](https://platform.claude.com/settings/keys)
+
+The Settings page provides these same official key-management links directly beneath each cloud-provider key field. This is deliberate onboarding support for users who have not created an API key before; provider accounts, billing, and API access remain separate from Learning Copilot.
 
 Provider pricing, retention, quotas, and geographic availability are controlled by the provider and can change independently of this project.
 

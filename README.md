@@ -7,7 +7,7 @@
 
   <p>
     <a href="https://github.com/ari-abb/learning-copilot/actions/workflows/ci.yml"><img src="https://github.com/ari-abb/learning-copilot/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-    <img src="https://img.shields.io/badge/version-0.8.1-8b5cf6" alt="Version 0.8.1">
+    <img src="https://img.shields.io/badge/version-0.8.2_dev-8b5cf6" alt="Version 0.8.2 development">
     <img src="https://img.shields.io/badge/status-beta-f59e0b" alt="Status: beta">
     <img src="https://img.shields.io/badge/Chrome-Manifest_V3-4285F4?logo=googlechrome&logoColor=white" alt="Chrome Manifest V3">
   </p>
@@ -31,7 +31,7 @@
 Learning Copilot is a browser extension for students, researchers, and curious readers. Select a passage on almost any webpage, choose how you want it explained, and stream the answer into a movable panel without breaking your reading flow.
 
 > [!IMPORTANT]
-> Learning Copilot is beta software and is not yet published in the Chrome Web Store. You need your own cloud-provider API key or a local model. AI output can be wrong, so verify important explanations against a reliable source.
+> Version 0.8.1 is the accepted Chrome Web Store baseline; this repository currently tracks version 0.8.2 development. You need your own cloud-provider API key or a local model. AI output can be wrong, so verify important explanations against a reliable source.
 
 ## Features
 
@@ -167,6 +167,6 @@ The production-package gate validates the Manifest V3 targets, permissions, prov
 
 ## Project status and license
 
-Learning Copilot is beta software at version 0.8.1. A manual Chrome smoke test and live-provider checks remain release gates.
+Learning Copilot v0.8.1 is the accepted Chrome Web Store baseline. The repository currently tracks v0.8.2 development; a fresh manual Chrome smoke test and live-provider checks remain required before its release.
 
 No open-source license has been declared yet. Until a `LICENSE` file is added, the repository is source-available but does not grant general rights to copy, modify, or redistribute the code.

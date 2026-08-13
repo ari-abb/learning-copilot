@@ -6,7 +6,10 @@ Thanks for helping make Learning Copilot clearer, safer, and easier to use.
 
 Requirements: Node.js 24+, npm, and a Chromium-based browser.
 
+Use `dev` as the integration branch for the next release. The `main` branch is the accepted Chrome Web Store baseline and should change only when a tested release is promoted from `dev`.
+
 ```bash
+git switch dev
 npm ci
 npm run dev
 ```
@@ -36,6 +39,6 @@ The project does not yet declare an open-source license. Discuss substantial con
 
 ## Architecture and release process
 
-Read [Project Overview](docs/PROJECT_OVERVIEW.md) before changing trust boundaries or provider integrations. Chrome Web Store release builds must also pass `npm run verify:store`.
+Read [Project Overview](docs/PROJECT_OVERVIEW.md) before changing trust boundaries or provider integrations. Chrome Web Store release builds must also pass `npm run verify:store`. Promote `dev` to `main` only after the release version, automated checks, manual Chrome smoke test, live-provider checks, Store disclosures, and upload artifact have been reviewed together.
 
 Security vulnerabilities should not be filed as public issues. Follow [SECURITY.md](SECURITY.md) instead.

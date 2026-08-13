@@ -2,7 +2,7 @@
   "name": "learning-copilot",
   "description": "Select text on any webpage to get instant, simplified explanations.",
   "private": true,
-  "version": "0.8.1",
+  "version": "0.8.2",
   "type": "module",
   "scripts": {
     "dev": "wxt",
