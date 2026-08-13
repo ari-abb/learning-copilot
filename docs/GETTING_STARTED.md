@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide takes a source checkout to the first successful explanation. Learning Copilot is currently a beta extension and is not yet available in the Chrome Web Store.
+This guide takes a source checkout of the stable Chrome Web Store release to the first successful explanation. Version 0.8.1 is the current stable baseline on `main`; subsequent development happens on `dev`.
 
 ## 1. Build and load the extension
 
